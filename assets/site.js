@@ -88,14 +88,19 @@
       f.elements.product_url.value = f.getAttribute('data-product-url') || ($('[data-product-field]', f) ? location.href : '');
       var done = f.nextElementSibling;
       if (f.elements.website.value) { f.hidden = true; if (done) { done.hidden = false; } return; }   // бот: делаем вид, что отправили
-      f.classList.add('is-busy');
-      $('button[type=submit]', f).disabled = true;
-      setTimeout(function () {
-        f.classList.remove('is-busy');
-        $('button[type=submit]', f).disabled = false;
-        f.hidden = true;
-        if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
-      }, 900);
+      // Заявка уходит в WhatsApp (решение клиента 27.11): собираем текст из заполненных полей
+      var titles = { callback: 'Заказать звонок', price: 'Запросить цену', consult: 'Получить консультацию' };
+      var lines = ['Заявка с сайта: ' + (titles[f.getAttribute('data-form')] || 'заявка')];
+      fields.forEach(function (el) {
+        if (el.type === 'checkbox' || !el.value.trim()) { return; }
+        var label = el.labels && el.labels[0] ? el.labels[0].textContent.replace(/\*|\(необязательно\)/g, '').trim() : el.name;
+        lines.push(label + ': ' + el.value.trim());
+      });
+      if (f.elements.product_url.value) { lines.push('Ссылка на товар: ' + f.elements.product_url.value); }
+      lines.push('Страница: ' + location.href);
+      window.open('https://wa.me/' + BS.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      f.hidden = true;
+      if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
     });
   });
 
