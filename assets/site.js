@@ -198,14 +198,14 @@
       location.href = 'poisk.html' + (q ? '?q=' + encodeURIComponent(q) : '');
     });
   });
-  var waLink = function (p) { return 'https://wa.me/' + BS.wa + '?text=' + encodeURIComponent('Здравствуйте! Интересует товар: ' + p[0] + '\n' + BS.site + p[8]); };
+  var waLink = function (p) { return 'https://wa.me/' + BS.wa + '?text=' + encodeURIComponent('Здравствуйте! Интересует товар: ' + p[0] + '\n' + p[8]); };
   var cardHtml = function (id) {
     var p = BS.p[id];
     var photo = p[7] ? '<img src="' + p[7] + '" alt="' + esc(p[0]) + '" loading="lazy">' : '';
     return '<article class="product-card"><a class="product-photo" href="' + p[1] + '" tabindex="-1" aria-hidden="true">' + photo + '</a><div class="product-body">' +
       (p[4] ? '<span class="presence ' + (p[4] === 'В наличии' ? 'is-in' : 'is-out') + '">' + esc(p[4]) + '</span>' : '') +
       '<h3 class="card-title"><a href="' + p[1] + '">' + esc(p[0]) + '</a></h3>' + (p[5] ? '<p class="card-spec">Производитель: ' + esc(p[5]) + '</p>' : '') +
-      '<div class="card-actions"><button type="button" class="btn btn-outline" data-open="price" data-product="' + esc(p[0]) + '" data-product-url="' + esc(BS.site + p[8]) + '">Запросить цену</button>' +
+      '<div class="card-actions"><button type="button" class="btn btn-outline" data-open="price" data-product="' + esc(p[0]) + '" data-product-url="' + esc(p[8]) + '">Запросить цену</button>' +
       '<a class="btn btn-wa sm:px-0" href="' + esc(waLink(p)) + '" target="_blank" rel="noopener" aria-label="Написать в WhatsApp: ' + esc(p[0]) + '">WA</a></div>' +
       '<a class="card-more tap" href="' + p[1] + '">Подробнее' + ICON_ARROW + '</a></div></article>';
   };
