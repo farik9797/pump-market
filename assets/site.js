@@ -377,7 +377,7 @@
     el.classList.add('is-clamped');
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'clamp-btn';
+    b.className = 'clamp-btn tap';
     b.textContent = 'Читать полностью';
     b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', function () { var open = el.classList.toggle('is-clamped'); b.textContent = open ? 'Читать полностью' : 'Свернуть'; b.setAttribute('aria-expanded', String(!open)); });

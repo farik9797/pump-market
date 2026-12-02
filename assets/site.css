@@ -321,3 +321,5 @@ table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.content a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.content a:hover { color: var(--brand-d); }
