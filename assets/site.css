@@ -323,3 +323,4 @@ table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: 0; }
 }
 .content a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .content a:hover { color: var(--brand-d); }
+.tbd { background: #FFF4DC; color: #5C3F00; padding: 0 2px; border-radius: 3px; }
